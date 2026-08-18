@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>食事ヘルスチェック - 食べたものから健康ポイントを計算</title>
+<meta name="description" content="食べたものを入力すると、食材に含まれる健康にうれしい成分を紹介し、健康ポイントで評価するエンターテインメントアプリです。">
+<!-- まるっとした かわいい日本語フォント（インターネットに繋がっていない時は、
+     お使いのパソコンの丸ゴシックが自動で使われます） -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <h1 class="header__title">🍚 食事ヘルスチェック</h1>
+  <p class="header__lead">今日食べたものを書くと、食材にひそむ「体にうれしい成分」を教えてくれます。</p>
+</header>
+
+<main class="container">
+
+  <!-- ===== 入力エリア ===== -->
+  <section class="card" aria-labelledby="input-heading">
+    <h2 class="card__title" id="input-heading">食べたものを入力</h2>
+
+    <label class="label" for="meal-input">
+      食事の内容
+      <span class="label__note">具材が分かるように書くほど、分析がくわしくなります</span>
+    </label>
+
+    <textarea
+      id="meal-input"
+      class="textarea"
+      rows="3"
+      placeholder="例）にんじんとごぼうのきんぴら、豆腐ハンバーグ、わかめの味噌汁"></textarea>
+
+    <p class="tip">
+      💡 <strong>書き方のコツ</strong><br>
+      「カレー」だけでなく <strong>「チキンカレー」「野菜カレー」</strong> のように、
+      <strong>◯◯のカレーなど具材が分かるように記述してください</strong>。<br>
+      「ハンバーグ」と「豆腐ハンバーグ」のように、材料の違いもきちんと見分けます。
+    </p>
+
+    <div class="examples">
+      <span class="examples__label">お試し入力：</span>
+      <button type="button" class="chip" data-example="にんじんとごぼうのきんぴら">きんぴら</button>
+      <button type="button" class="chip" data-example="豆腐ハンバーグ">豆腐ハンバーグ</button>
+      <button type="button" class="chip" data-example="ハンバーグ">ハンバーグ</button>
+      <button type="button" class="chip" data-example="鮭の塩焼き、納豆ごはん、わかめと豆腐の味噌汁">和定食</button>
+      <button type="button" class="chip" data-example="カレー">カレー</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="analyze-btn" class="btn btn--primary">この食事を分析する</button>
+      <button type="button" id="clear-btn" class="btn btn--ghost">入力をクリア</button>
+    </div>
+  </section>
+
+  <!-- ===== 結果エリア ===== -->
+  <section id="result" class="result" hidden aria-live="polite"></section>
+
+  <!-- ===== 履歴エリア ===== -->
+  <section class="card" aria-labelledby="history-heading">
+    <div class="card__head">
+      <h2 class="card__title" id="history-heading">記録した食事</h2>
+      <button type="button" id="clear-history-btn" class="btn btn--small btn--ghost">履歴を全部消す</button>
+    </div>
+
+    <div class="summary">
+      <div class="summary__item">
+        <span class="summary__value" id="history-count">0</span>
+        <span class="summary__label">記録した回数</span>
+      </div>
+      <div class="summary__item">
+        <span class="summary__value" id="history-total">0</span>
+        <span class="summary__label">累計ポイント</span>
+      </div>
+      <div class="summary__item">
+        <span class="summary__value" id="history-average">0</span>
+        <span class="summary__label">平均ポイント</span>
+      </div>
+    </div>
+
+    <ul class="history" id="history-list"></ul>
+    <p class="history__empty" id="history-empty">まだ記録がありません。上の欄から食事を分析すると、ここに残ります。</p>
+    <p class="note">※ 記録はこの端末のブラウザの中だけに保存されます。どこかに送信されることはありません。</p>
+  </section>
+
+  <!-- ===== 免責事項 ===== -->
+  <section class="disclaimer" aria-labelledby="disclaimer-heading">
+    <h2 class="disclaimer__title" id="disclaimer-heading">⚠️ 免責事項</h2>
+    <p class="disclaimer__main">
+      この結果は医学的な根拠があるものではなく、エンターテインメントとしてお楽しみください。
+    </p>
+    <p class="disclaimer__sub">
+      表示される内容は一般に言われている食材の特徴をもとにした簡易的なもので、
+      栄養指導・診断・治療を目的としたものではありません。
+      持病のある方、食事制限のある方、体調に不安のある方は、必ず医師や管理栄養士にご相談ください。
+    </p>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>食事ヘルスチェック / MIT License</p>
+</footer>
+
+<!-- 読み込む順番が大切です（データ → 分析 → 画面） -->
+<script src="js/foods.js"></script>
+<script src="js/dishes.js"></script>
+<script src="js/analyzer.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
